@@ -53,7 +53,7 @@ section>p{max-width:34em;margin:22px 0 0;color:#C9D3E1;font-size:18px}
 
 dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px}dt{font-size:20px;font-weight:600;margin-bottom:6px}dd{margin:0;color:#C9D3E1;max-width:27em}
 ol{margin:34px 0 0;padding:0 0 0 1.3em;max-width:36em;display:grid;gap:12px}ol li{padding-left:8px}ol li::marker{color:var(--accent);font-weight:600}
-footer{width:100%;margin-top:56px;display:flex;flex-wrap:wrap;gap:6px 34px;font-size:15px;text-shadow:0 0 8px var(--night),0 0 3px var(--night)}footer p{margin:0}
+footer{width:100%;margin-top:56px;display:flex;flex-wrap:wrap;gap:6px 34px;font-size:15px;text-shadow:0 0 8px var(--night),0 0 3px var(--night)}footer p{margin:0}.papers{display:flex;flex-wrap:wrap;gap:6px 18px}section>p.agree{margin-top:4px}
 #get{padding-bottom:44px;justify-content:flex-end}
 
 @media(max-width:860px){main{padding:0 74px}#tabs{display:none}#bar{justify-content:space-between}.tray{grid-template-columns:repeat(2,1fr)}}

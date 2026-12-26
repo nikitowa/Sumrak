@@ -3,7 +3,7 @@ const WORDS = {
   en: { hourNight: "It's {t} where you are. The cities are lit.", hourDusk: "It's {t} where you are. Sumrak means twilight, and this is its hour.", hourDay: "It's {t} where you are. Come back after sunset and the cities will light up.", ver: 'Version {v}, {s} MB. Windows 10 and 11, 64-bit.', only: 'Sumrak runs on Windows. Open this page on your computer to install it.', cities: 'Cities', rings: 'Rings', ice: 'Ice', lava: 'Lava', moon: 'Moon', title: 'Sumrak browser' },
   ru: {
     title: 'Браузер Sumrak', navPlanets: 'Планеты', navMemory: 'Память', navTools: 'Инструменты', navPrivacy: 'Приватность', navUpdates: 'Обновления',
-    lead: 'Спокойный браузер для Windows, под которым лежит космос.', download: 'Скачать для Windows', open: 'Открыть на GitHub', need: 'Бесплатно. Windows 10 и 11, 64-бит.',
+    lead: 'Спокойный браузер для Windows, под которым лежит космос.', download: 'Скачать для Windows', open: 'Открыть на GitHub', agree: 'Скачивая, ты принимаешь <a class="link" href="terms.html">условия использования</a>.', fPrivacy: 'Конфиденциальность', fTerms: 'Условия', fLicenses: 'Лицензии', need: 'Бесплатно. Windows 10 и 11, 64-бит.',
     hourNight: 'У тебя сейчас {t}. В городах горит свет.', hourDusk: 'У тебя сейчас {t}. Самое время сумрака.', hourDay: 'У тебя сейчас {t}. Загляни после заката, в городах зажгут свет.',
     look: 'Внутри Chromium, поэтому сайты работают так же, как в Chrome. Планету внизу этой страницы рисует тот же код, что и в браузере.', shotAlt: 'Окно Sumrak: главная страница над фиолетовой планетой с кольцами',
     planetsH: 'Музыке нужна своя планета', planetsP: 'Дела, музыка и всё остальное живут отдельно. У каждой планеты свои вкладки, быстрые ссылки, цвет и звук. Между ними летаешь так же, как сейчас по этой странице.', paint: 'Раскрась эту:',
@@ -18,7 +18,7 @@ const WORDS = {
   },
   zh: {
     title: 'Sumrak 浏览器', navPlanets: '星球', navMemory: '内存', navTools: '工具', navPrivacy: '隐私', navUpdates: '更新',
-    lead: '一款宁静的 Windows 浏览器，脚下就是太空。', download: '下载 Windows 版', open: '在 GitHub 上打开', need: '免费。适用于 Windows 10 和 11（64 位）。',
+    lead: '一款宁静的 Windows 浏览器，脚下就是太空。', download: '下载 Windows 版', open: '在 GitHub 上打开', agree: '下载即表示你接受<a class="link" href="terms.html">使用条款</a>。', fPrivacy: '隐私', fTerms: '条款', fLicenses: '许可证', need: '免费。适用于 Windows 10 和 11（64 位）。',
     hourNight: '你那里现在是 {t}，城市灯火通明。', hourDusk: '你那里现在是 {t}。Sumrak 意为“暮光”，此刻正是它的时间。', hourDay: '你那里现在是 {t}。日落后再来，城市会亮起灯光。',
     look: '基于 Chromium，网站的表现与 Chrome 相同。本页底部的星球由浏览器中的同一段代码绘制。', shotAlt: 'Sumrak 窗口：带光环的紫色星球上方的起始页',
     planetsH: '给音乐一颗自己的星球', planetsP: '工作、音乐和其他一切各有归处。每个星球都有自己的标签页、快捷链接、颜色和声音。你可以在它们之间飞行，就像现在浏览这个页面一样。', paint: '给它换个样子：',
