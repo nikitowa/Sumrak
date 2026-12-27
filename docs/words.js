@@ -1,11 +1,14 @@
 // Английский текст лежит прямо в странице, здесь остальные языки
 const WORDS = {
-  en: { hourNight: "It's {t} where you are. The cities are lit.", hourDusk: "It's {t} where you are. Sumrak means twilight, and this is its hour.", hourDay: "It's {t} where you are. Come back after sunset and the cities will light up.", ver: 'Version {v}, {s} MB. Windows 10 and 11, 64-bit.', only: 'Sumrak runs on Windows. Open this page on your computer to install it.', cities: 'Cities', rings: 'Rings', ice: 'Ice', lava: 'Lava', moon: 'Moon', title: 'Sumrak browser' },
+  en: { whenIs: 'Release: {t}, your time.', late: 'The countdown is over. The download button will show up here by itself, as soon as the new version is on GitHub.', units: { d: { one: 'day', other: 'days' }, h: { one: 'hour', other: 'hours' }, m: { one: 'minute', other: 'minutes' }, s: { one: 'second', other: 'seconds' } }, hourNight: "It's {t} where you are. The cities are lit.", hourDusk: "It's {t} where you are. Sumrak means twilight, and this is its hour.", hourDay: "It's {t} where you are. Come back after sunset and the cities will light up.", ver: 'Version {v}, {s} MB. Windows 10 and 11, 64-bit.', only: 'Sumrak runs on Windows. Open this page on your computer to install it.', cities: 'Cities', rings: 'Rings', ice: 'Ice', lava: 'Lava', moon: 'Moon', title: 'Sumrak browser' },
   ru: {
+    why: 'Sumrak переезжает на новый движок. Скачать его снова можно будет в день релиза.', remind: 'Добавить в календарь', more: 'Что изменится', whenIs: 'Релиз: {t} по твоему времени.', late: 'Отсчёт закончился. Кнопка скачивания появится здесь сама, как только новая версия окажется на GitHub.',
+    units: { d: { one: 'день', few: 'дня', many: 'дней', other: 'дня' }, h: { one: 'час', few: 'часа', many: 'часов', other: 'часа' }, m: { one: 'минута', few: 'минуты', many: 'минут', other: 'минуты' }, s: { one: 'секунда', few: 'секунды', many: 'секунд', other: 'секунды' } },
+    engineH: 'Корабль тот же, движок новый', engineP: 'Мы пересобираем Sumrak на другом движке и переносим в него всё по частям. Поэтому кнопка скачивания отдыхает до релиза.', e1: 'Вход в Google', e1p: 'На старом движке он пускал не всегда. Из-за этого в основном и переезжаем.', e2: 'Всё знакомое остаётся', e2p: 'Планеты, спящие вкладки, плеер, инструменты и Tor выглядят и работают как раньше.', e3: 'Твои вещи переедут', e3p: 'Быстрые ссылки, планеты, закладки и история перейдут из прошлого Sumrak.', e4: 'Sumrak уже стоит?', e4p: 'Пользуйся дальше. На твоём компьютере ничего не изменится, пока ты сам не поставишь новую версию.',
     title: 'Браузер Sumrak', navPlanets: 'Планеты', navMemory: 'Память', navTools: 'Инструменты', navPrivacy: 'Приватность', navUpdates: 'Обновления',
     lead: 'Спокойный браузер для Windows, под которым лежит космос.', download: 'Скачать для Windows', open: 'Открыть на GitHub', agree: 'Скачивая, ты принимаешь <a class="link" href="terms.html">условия использования</a>.', fPrivacy: 'Конфиденциальность', fTerms: 'Условия', fLicenses: 'Лицензии', need: 'Бесплатно. Windows 10 и 11, 64-бит.',
     hourNight: 'У тебя сейчас {t}. В городах горит свет.', hourDusk: 'У тебя сейчас {t}. Самое время сумрака.', hourDay: 'У тебя сейчас {t}. Загляни после заката, в городах зажгут свет.',
-    look: 'Внутри Chromium, поэтому сайты работают так же, как в Chrome. Планету внизу этой страницы рисует тот же код, что и в браузере.', shotAlt: 'Окно Sumrak: главная страница над фиолетовой планетой с кольцами',
+    look: 'Планету внизу этой страницы рисует тот же код, что и в браузере.', shotAlt: 'Окно Sumrak: главная страница над фиолетовой планетой с кольцами',
     planetsH: 'Музыке нужна своя планета', planetsP: 'Дела, музыка и всё остальное живут отдельно. У каждой планеты свои вкладки, быстрые ссылки, цвет и звук. Между ними летаешь так же, как сейчас по этой странице.', paint: 'Раскрась эту:',
     cities: 'Города', rings: 'Кольца', ice: 'Лёд', lava: 'Лава', moon: 'Луна',
     memoryH: 'Вкладки, которые умеют спать', memoryP: 'Не трогаешь вкладку, и она засыпает: остаётся на месте, но отдаёт память. Вкладки со звуком не спят. Ещё можно поставить лимит на весь браузер.', tabMail: 'Почта', tabRecipe: 'Рецепт пирога', tabMusic: 'Музыка, играет', tabMap: 'Карта', tabNews: 'Новости', wake: 'Щёлкни по спящей вкладке, и она проснётся.',
@@ -17,10 +20,13 @@ const WORDS = {
     young: 'Sumrak это молодой любительский проект, и что-то может сломаться. Если сломалось, <a class="link" href="https://github.com/nikitowa/Sumrak/issues">напиши, что ты нажал</a>.', captain: 'Капитан корабля:', page: 'Sumrak на GitHub'
   },
   zh: {
+    why: 'Sumrak 正在更换新引擎。发布当天即可重新下载。', remind: '添加到日历', more: '有哪些变化', whenIs: '发布时间：{t}（你的当地时间）。', late: '倒计时已结束。新版本一上传到 GitHub，下载按钮就会自动出现在这里。',
+    units: { d: { other: '天' }, h: { other: '小时' }, m: { other: '分钟' }, s: { other: '秒' } },
+    engineH: '船还是那艘船，引擎是新的', engineP: '我们正在用另一个引擎重新构建 Sumrak，并把所有内容逐一迁移过去。因此下载按钮会休息到发布那天。', e1: 'Google 登录', e1p: '旧引擎有时无法登录，这是更换引擎的主要原因。', e2: '熟悉的一切都在', e2p: '星球、休眠标签页、播放器、工具和 Tor 的外观与用法和以前一样。', e3: '你的数据也会迁移', e3p: '快捷链接、星球、书签和历史记录会从之前的 Sumrak 转移过来。', e4: '已经安装了 Sumrak？', e4p: '继续使用即可。在你自己安装新版本之前，电脑上不会有任何变化。',
     title: 'Sumrak 浏览器', navPlanets: '星球', navMemory: '内存', navTools: '工具', navPrivacy: '隐私', navUpdates: '更新',
     lead: '一款宁静的 Windows 浏览器，脚下就是太空。', download: '下载 Windows 版', open: '在 GitHub 上打开', agree: '下载即表示你接受<a class="link" href="terms.html">使用条款</a>。', fPrivacy: '隐私', fTerms: '条款', fLicenses: '许可证', need: '免费。适用于 Windows 10 和 11（64 位）。',
     hourNight: '你那里现在是 {t}，城市灯火通明。', hourDusk: '你那里现在是 {t}。Sumrak 意为“暮光”，此刻正是它的时间。', hourDay: '你那里现在是 {t}。日落后再来，城市会亮起灯光。',
-    look: '基于 Chromium，网站的表现与 Chrome 相同。本页底部的星球由浏览器中的同一段代码绘制。', shotAlt: 'Sumrak 窗口：带光环的紫色星球上方的起始页',
+    look: '本页底部的星球由浏览器中的同一段代码绘制。', shotAlt: 'Sumrak 窗口：带光环的紫色星球上方的起始页',
     planetsH: '给音乐一颗自己的星球', planetsP: '工作、音乐和其他一切各有归处。每个星球都有自己的标签页、快捷链接、颜色和声音。你可以在它们之间飞行，就像现在浏览这个页面一样。', paint: '给它换个样子：',
     cities: '城市', rings: '光环', ice: '冰', lava: '熔岩', moon: '月球',
     memoryH: '会睡觉的标签页', memoryP: '一段时间不用，标签页就会休眠：仍在原位，但会释放内存。有声音的标签页保持清醒。你还可以为整个浏览器设置内存上限。', tabMail: '邮件', tabRecipe: '馅饼食谱', tabMusic: '音乐，播放中', tabMap: '地图', tabNews: '新闻', wake: '点击休眠的标签页即可唤醒它。',
