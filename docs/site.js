@@ -54,9 +54,9 @@ let later = 0, size = [innerWidth, innerHeight]; addEventListener('resize', () =
 // ---------- Раскрась планету ----------
 const mine = $('planets'), KINDS = { earth: 'cities', gas: 'rings', ice: 'ice', lava: 'lava', moon: 'moon' };
 function repaint() { shown = key(theme(mine)); if (!flying) Horizon.draw(planet, innerWidth, innerHeight, false, undefined, theme(mine)); else shown = ''; tint(theme(mine)); paintOrbs(); picks(); }
-const swatches = Object.keys(Horizon.PAL).map(c => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.color = c; repaint(); } }); b.style.setProperty('--c', Horizon.PAL[c].accent); b.setAttribute('aria-label', c); $('colors').append(b); return [c, b]; });
+const swatches = Object.keys(Horizon.PAL).map(c => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.color = c; repaint(); } }); b.style.setProperty('--c', Horizon.PAL[c].accent); $('colors').append(b); return [c, b]; });
 const kinds = Object.keys(KINDS).map(k => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.kind = k; repaint(); } }); $('kinds').append(b); return [k, b]; });
-function picks() { for (const [c, b] of swatches) b.setAttribute('aria-pressed', String(mine.dataset.color === c)); for (const [k, b] of kinds) { b.setAttribute('aria-pressed', String(mine.dataset.kind === k)); b.replaceChildren(Horizon.ball(document.createElement('canvas'), 34, { color: mine.dataset.color, kind: k }), w(KINDS[k])); } }
+function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed', String(mine.dataset.color === c)); b.setAttribute('aria-label', b.title = w(c)); } for (const [k, b] of kinds) { b.setAttribute('aria-pressed', String(mine.dataset.kind === k)); b.replaceChildren(Horizon.ball(document.createElement('canvas'), 34, { color: mine.dataset.color, kind: k }), w(KINDS[k])); } }
 const names = () => { picks(); for (const [s, a] of orbs) a.setAttribute('aria-label', a.title = s.id === 'top' ? 'Sumrak' : s.querySelector('h2').textContent); };
 
 // ---------- Спящие вкладки ----------

@@ -7,10 +7,11 @@
 <meta name="description" content="What Sumrak and its website know about you, and who else can see it.">
 <meta name="theme-color" content="#05070E">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="papers.css?v=1">
+<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="papers.css?v=2">
 </head>
 <body>
+<a class="skip" href="#text"><span lang="en">Skip to the text</span><span lang="ru">Сразу к тексту</span><span lang="zh-CN">跳到正文</span></a>
 <div id="sky" aria-hidden="true"></div>
 <header id="bar">
   <a class="tab logo" href="./"><img src="img/icon.png" alt="" width="20" height="20"><span>Sumrak</span></a>
@@ -19,11 +20,11 @@
     <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ru" lang="ru">RU</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
   </div>
 </header>
-<main class="paper">
+<main class="paper" id="text" tabindex="-1">
 <article lang="en" data-title="Privacy policy">
 <h1>Privacy policy</h1>
 <p class="lead">What Sumrak and its website know about you, and who else can see it.</p>
-<p class="date">In effect from 26 December 2026</p>
+<p class="date">In effect from 27 December 2026</p>
 <p class="sum">In short: the author of Sumrak receives nothing about you. There are no accounts, no analytics and no ads. Your history, bookmarks and settings stay on your computer.</p>
 <h2>Who is behind Sumrak</h2>
 <p>Sumrak is a free hobby project made by one private person, known on GitHub as <a class="link" href="https://github.com/nikitowa">nikitowa</a>. It isn't a company. You can reach the author through <a class="link" href="https://github.com/nikitowa/Sumrak/issues">the Sumrak page on GitHub</a>.</p>
@@ -32,9 +33,12 @@
 <ul>
 <li><b>Hosting.</b> The site runs on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains. The author can't see those logs.</li>
 <li><b>Current version.</b> The page asks GitHub which version of Sumrak is the latest, so the download button leads to the right file. The file itself comes from GitHub too.</li>
-<li><b>Your browser's storage.</b> If you pick a language, the choice is saved in your browser. The latest version number is kept until you close the tab. Neither is sent to anyone.</li>
+<li><b>Your browser's storage.</b> If you pick a language, the choice is saved in your browser. The number of the latest version may be kept until you close the tab. Neither is sent to anyone.</li>
 </ul>
 <p>Under EU law (GDPR), the reason for this processing is a legitimate interest: the site has to open, and it has to stay secure. GitHub is a US company, so this data may be processed in the United States.</p>
+<h2>Cookies, and why there's no banner</h2>
+<p>This site sets no cookies. The only thing it remembers for longer than one visit is the language, and only after you click it. EU rules don't ask for consent to that, so there is no banner to dismiss. You can erase it here:</p>
+<p class="wipe"><button type="button" class="btn" data-wipe data-done="Erased. This site remembers nothing now.">Erase what this site saved</button></p>
 <h2>The browser: what stays on your computer</h2>
 <p>History, bookmarks, open tabs, cookies, notes, settings and the error log are stored in your Windows profile. Sumrak doesn't send them to the author or anyone else. When you uninstall Sumrak, it asks whether to delete this data as well.</p>
 <h2>The browser: who it contacts</h2>
@@ -54,15 +58,25 @@
 <p>This list describes Sumrak 3.9.0. Extensions you add may contact other services, so check their own policies.</p>
 <h2>If you write to us</h2>
 <p>Reports on GitHub are public. Please don't post passwords, addresses or other private details there. GitHub stores what you write, and you can edit or delete it yourself.</p>
+<h2>Children</h2>
+<p>Sumrak doesn't ask anyone's age, name or email, so it doesn't collect data about children either. The sites, AI services and extensions you open have their own age limits.</p>
+<h2>Emails and newsletters</h2>
+<p>There are none. The author doesn't collect addresses, so there is nothing to unsubscribe from.</p>
+<h2>How to delete your data</h2>
+<ul>
+<li><b>In the browser.</b> Clear it in Sumrak itself, or uninstall Sumrak and agree when it offers to delete your data.</li>
+<li><b>On this site.</b> Use the button above.</li>
+<li><b>On GitHub.</b> Edit or delete your messages there. If you need help with a message on the Sumrak page, ask the author and it will be removed.</li>
+</ul>
 <h2>Your rights</h2>
-<p>If you live in the EU, you can ask for access to your data, its correction or deletion, object to its use, and complain to the <a class="link" href="https://www.edpb.europa.eu/about-edpb/our-members">data protection authority</a> in your country. The author holds no data about Sumrak users, so in most cases there is simply nothing to hand over. For the logs kept by GitHub, contact GitHub.</p>
+<p>If you live in the EU, you can ask for access to your data, its correction or deletion, ask to limit its use, object to it, and complain to the <a class="link" href="https://www.edpb.europa.eu/about-edpb/our-members">data protection authority</a> in your country. The author holds no data about Sumrak users, so in most cases there is simply nothing to hand over. For the logs kept by GitHub, contact GitHub.</p>
 <h2>Changes</h2>
 <p>If something here changes, the new text and its date will appear on this page.</p>
 </article>
 <article lang="ru" data-title="Политика конфиденциальности">
 <h1>Политика конфиденциальности</h1>
 <p class="lead">Что Sumrak и его сайт знают о тебе и кто ещё может это видеть.</p>
-<p class="date">Действует с 26 декабря 2026 года</p>
+<p class="date">Действует с 27 декабря 2026 года</p>
 <p class="sum">Коротко: автор Sumrak не получает о тебе ничего. Нет ни аккаунтов, ни сбора статистики, ни рекламы. История, закладки и настройки остаются на твоём компьютере.</p>
 <h2>Кто стоит за Sumrak</h2>
 <p>Sumrak это бесплатный любительский проект одного частного человека, на GitHub он <a class="link" href="https://github.com/nikitowa">nikitowa</a>. Это не компания. Связаться с автором можно через <a class="link" href="https://github.com/nikitowa/Sumrak/issues">страницу Sumrak на GitHub</a>.</p>
@@ -71,9 +85,12 @@
 <ul>
 <li><b>Хостинг.</b> Сайт работает на GitHub Pages. GitHub записывает IP-адреса посетителей ради безопасности, об этом сказано в его <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">политике конфиденциальности</a>. Автор этих записей не видит.</li>
 <li><b>Свежая версия.</b> Страница спрашивает у GitHub, какая версия Sumrak последняя, чтобы кнопка вела на нужный файл. Сам файл тоже качается с GitHub.</li>
-<li><b>Память твоего браузера.</b> Если выбрать язык, выбор сохранится в твоём браузере. Номер последней версии хранится, пока не закроешь вкладку. Никому это не отправляется.</li>
+<li><b>Память твоего браузера.</b> Если выбрать язык, выбор сохранится в твоём браузере. Номер последней версии может храниться, пока не закроешь вкладку. Никому это не отправляется.</li>
 </ul>
 <p>По закону ЕС (GDPR) основание для такой обработки называется «законный интерес»: сайт должен открываться и быть защищён. GitHub это компания из США, поэтому данные могут обрабатываться там.</p>
+<h2>Cookie и почему здесь нет баннера</h2>
+<p>Этот сайт не ставит cookie. Дольше одного захода он помнит только язык, и только если ты сам на него нажал. По правилам ЕС согласие на это не нужно, поэтому и закрывать нечего. Стереть это можно прямо здесь:</p>
+<p class="wipe"><button type="button" class="btn" data-wipe data-done="Стёрто. Теперь сайт ничего не помнит.">Стереть, что запомнил сайт</button></p>
 <h2>Браузер: что остаётся на компьютере</h2>
 <p>История, закладки, открытые вкладки, cookie, заметки, настройки и журнал ошибок лежат в твоём профиле Windows. Sumrak не отправляет их ни автору, ни кому-то ещё. При удалении Sumrak спросит, стереть ли и эти данные.</p>
 <h2>Браузер: с кем он связывается</h2>
@@ -93,15 +110,25 @@
 <p>Таблица описывает Sumrak 3.9.0. Расширения, которые ты добавишь, могут связываться с другими сервисами, смотри их собственные правила.</p>
 <h2>Если ты нам пишешь</h2>
 <p>Сообщения на GitHub видны всем. Не пиши там пароли, адреса и другое личное. Написанное хранит GitHub, изменить или удалить это ты можешь сам.</p>
+<h2>Дети</h2>
+<p>Sumrak ни у кого не спрашивает возраст, имя или почту, поэтому и данных о детях не собирает. У сайтов, сервисов ИИ и расширений, которые ты открываешь, свои возрастные ограничения.</p>
+<h2>Письма и рассылки</h2>
+<p>Их нет. Автор не собирает адреса, поэтому и отписываться не от чего.</p>
+<h2>Как удалить свои данные</h2>
+<ul>
+<li><b>В браузере.</b> Очисти их в самом Sumrak или удали Sumrak и согласись, когда он предложит стереть данные.</li>
+<li><b>На этом сайте.</b> Нажми кнопку выше.</li>
+<li><b>На GitHub.</b> Свои сообщения там можно изменить или удалить. Если нужна помощь с сообщением на странице Sumrak, напиши автору, и он его уберёт.</li>
+</ul>
 <h2>Твои права</h2>
-<p>Если ты живёшь в ЕС, ты можешь запросить свои данные, их исправление или удаление, возразить против их использования и пожаловаться в <a class="link" href="https://www.edpb.europa.eu/about-edpb/our-members">орган по защите данных</a> своей страны. У автора нет данных о пользователях Sumrak, поэтому чаще всего отдавать просто нечего. По записям, которые ведёт GitHub, обращайся в GitHub.</p>
+<p>Если ты живёшь в ЕС, ты можешь запросить свои данные, их исправление или удаление, попросить ограничить их использование, возразить против него и пожаловаться в <a class="link" href="https://www.edpb.europa.eu/about-edpb/our-members">орган по защите данных</a> своей страны. У автора нет данных о пользователях Sumrak, поэтому чаще всего отдавать просто нечего. По записям, которые ведёт GitHub, обращайся в GitHub.</p>
 <h2>Изменения</h2>
 <p>Если что-то изменится, новый текст и его дата появятся на этой странице.</p>
 </article>
 <article lang="zh-CN" data-title="隐私政策">
 <h1>隐私政策</h1>
 <p class="lead">Sumrak 及其网站了解你的哪些信息，以及还有谁能看到。</p>
-<p class="date">生效日期：2026 年 12 月 26 日</p>
+<p class="date">生效日期：2026 年 12 月 27 日</p>
 <p class="sum">简而言之：Sumrak 的作者不会收到任何关于你的信息。没有账号，没有统计，也没有广告。你的历史记录、书签和设置都保存在你的电脑上。</p>
 <h2>谁在开发 Sumrak</h2>
 <p>Sumrak 是由一位个人开发者制作的免费业余项目，他在 GitHub 上的名字是 <a class="link" href="https://github.com/nikitowa">nikitowa</a>。它不是一家公司。你可以通过 <a class="link" href="https://github.com/nikitowa/Sumrak/issues">GitHub 上的 Sumrak 页面</a> 联系作者。</p>
@@ -110,9 +137,12 @@
 <ul>
 <li><b>托管。</b>本站运行在 GitHub Pages 上。出于安全原因，GitHub 会记录访问者的 IP 地址，详见其<a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">隐私声明</a>。作者看不到这些记录。</li>
 <li><b>最新版本。</b>页面会向 GitHub 查询 Sumrak 的最新版本，以便下载按钮指向正确的文件。文件本身也从 GitHub 下载。</li>
-<li><b>浏览器存储。</b>如果你选择了语言，该选择会保存在你的浏览器中。最新版本号会保留到你关闭标签页为止。两者都不会发送给任何人。</li>
+<li><b>浏览器存储。</b>如果你选择了语言，该选择会保存在你的浏览器中。最新版本号可能会保留到你关闭标签页为止。两者都不会发送给任何人。</li>
 </ul>
 <p>根据欧盟法律（GDPR），这种处理的依据是“合法利益”：网站需要能够打开并保持安全。GitHub 是美国公司，因此数据可能在美国处理。</p>
+<h2>Cookie，以及为什么没有横幅</h2>
+<p>本站不设置任何 Cookie。唯一会在你离开后仍被记住的是语言，而且只在你点击选择之后才会保存。按照欧盟规则，这不需要征得同意，因此没有需要关闭的横幅。你可以在这里清除它：</p>
+<p class="wipe"><button type="button" class="btn" data-wipe data-done="已清除。本站现在什么都不记得了。">清除本站保存的内容</button></p>
 <h2>浏览器：哪些内容留在你的电脑上</h2>
 <p>历史记录、书签、打开的标签页、Cookie、笔记、设置和错误日志都保存在你的 Windows 用户目录中。Sumrak 不会把它们发送给作者或其他任何人。卸载 Sumrak 时，它会询问是否同时删除这些数据。</p>
 <h2>浏览器：它会联系谁</h2>
@@ -132,6 +162,16 @@
 <p>本表适用于 Sumrak 3.9.0。你添加的扩展可能会联系其他服务，请查看它们各自的政策。</p>
 <h2>如果你给我们留言</h2>
 <p>GitHub 上的反馈是公开的。请不要在那里发布密码、地址或其他私人信息。你写的内容由 GitHub 保存，你可以自行修改或删除。</p>
+<h2>儿童</h2>
+<p>Sumrak 不会询问任何人的年龄、姓名或邮箱，因此也不会收集儿童的数据。你打开的网站、AI 服务和扩展有各自的年龄限制。</p>
+<h2>邮件与订阅</h2>
+<p>没有。作者不收集邮箱地址，因此也没有什么需要退订。</p>
+<h2>如何删除你的数据</h2>
+<ul>
+<li><b>在浏览器中。</b>在 Sumrak 中清除，或卸载 Sumrak 并在询问时同意删除数据。</li>
+<li><b>在本站。</b>使用上面的按钮。</li>
+<li><b>在 GitHub 上。</b>你可以在那里编辑或删除自己的留言。如果需要处理 Sumrak 页面上的留言，请联系作者，他会将其删除。</li>
+</ul>
 <h2>你的权利</h2>
 <p>如果你居住在欧盟，你可以要求查阅、更正或删除你的数据，反对使用这些数据，并向所在国家的<a class="link" href="https://www.edpb.europa.eu/about-edpb/our-members">数据保护机构</a>投诉。作者没有 Sumrak 用户的数据，因此通常没有可提供的内容。关于 GitHub 保存的记录，请联系 GitHub。</p>
 <h2>变更</h2>
@@ -139,6 +179,6 @@
 </article>
 <footer><p>© 2026 <a class="link" href="https://github.com/nikitowa">nikitowa</a></p></footer>
 </main>
-<script src="space.js"></script><script src="papers.js?v=1"></script>
+<script src="space.js"></script><script src="papers.js?v=2"></script>
 </body>
 </html>
