@@ -7,7 +7,7 @@
 <meta name="description" content="What Sumrak and its website know about you, and who else can see it.">
 <meta name="theme-color" content="#05070E">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <link rel="stylesheet" href="papers.css?v=2">
 </head>
 <body>
@@ -24,7 +24,7 @@
 <article lang="en" data-title="Privacy policy">
 <h1>Privacy policy</h1>
 <p class="lead">What Sumrak and its website know about you, and who else can see it.</p>
-<p class="date">In effect from 27 December 2026</p>
+<p class="date">In effect from 28 December 2026</p>
 <p class="sum">In short: the author of Sumrak receives nothing about you. There are no accounts, no analytics and no ads. Your history, bookmarks and settings stay on your computer.</p>
 <h2>Who is behind Sumrak</h2>
 <p>Sumrak is a free hobby project made by one private person, known on GitHub as <a class="link" href="https://github.com/nikitowa">nikitowa</a>. It isn't a company. You can reach the author through <a class="link" href="https://github.com/nikitowa/Sumrak/issues">the Sumrak page on GitHub</a>.</p>
@@ -40,22 +40,27 @@
 <p>This site sets no cookies. The only thing it remembers for longer than one visit is the language, and only after you click it. EU rules don't ask for consent to that, so there is no banner to dismiss. You can erase it here:</p>
 <p class="wipe"><button type="button" class="btn" data-wipe data-done="Erased. This site remembers nothing now.">Erase what this site saved</button></p>
 <h2>The browser: what stays on your computer</h2>
-<p>History, bookmarks, open tabs, cookies, notes, settings and the error log are stored in your Windows profile. Sumrak doesn't send them to the author or anyone else. When you uninstall Sumrak, it asks whether to delete this data as well.</p>
+<p>History, bookmarks, saved passwords, open tabs, cookies, notes, settings and the error log are stored in your Windows profile. Sumrak doesn't send them to the author or anyone else. When you uninstall Sumrak, it asks whether to delete this data as well.</p>
 <h2>The browser: who it contacts</h2>
 <p>Any browser talks to the sites you open, and those sites follow their own rules. Besides that, Sumrak itself contacts the services below. Like any site, each of them sees your IP address.</p>
 <div class="tbl"><table>
 <tr><th>What for</th><th>Who</th><th>What they get</th></tr>
 <tr><td>Checking for a new Sumrak, about once a day. You can turn it off in Settings</td><td>GitHub</td><td>A request for the version file</td></tr>
-<tr><td>Checking for a new engine, every few days</td><td>npm and GitHub</td><td>A request for the engine version</td></tr>
 <tr><td>Ad blocking lists</td><td>GitHub and the servers of the list authors</td><td>A request for the lists</td></tr>
 <tr><td>Search from the address bar</td><td>The search engine you chose, DuckDuckGo by default</td><td>Your query, once you press Enter. Hints while you type come from your own history and bookmarks</td></tr>
 <tr><td>Skip segments, on YouTube videos</td><td>SponsorBlock</td><td>The first 4 characters of a scrambled video ID, shared by many videos</td></tr>
 <tr><td>Translator</td><td>Mozilla</td><td>A request for a language pack. The text is translated on your computer</td></tr>
-<tr><td>Extensions you install, and their updates</td><td>Google or Microsoft</td><td>The extension's ID and version</td></tr>
+<tr><td>Extensions and their updates, including uBlock Origin on the first start</td><td>Mozilla</td><td>The extension's ID and version</td></tr>
+<tr><td>Engine service data: revoked certificates, dangerous extensions and the like</td><td>Mozilla</td><td>A request for the lists</td></tr>
+<tr><td>Protection from dangerous sites</td><td>Google and Mozilla</td><td>A request for the lists. If an address looks like one on a list, also the first characters of its scrambled form</td></tr>
+<tr><td>Checking programs you download, if they aren't well known</td><td>Google</td><td>The file's address, name, size and fingerprint</td></tr>
+<tr><td>Checking a site's certificate, sometimes</td><td>The company that issued it</td><td>The certificate's number</td></tr>
+<tr><td>Video codecs and playback of protected video</td><td>Mozilla, Cisco and Google</td><td>A download request</td></tr>
+<tr><td>Site notifications, if you allow them</td><td>Mozilla</td><td>A delivery address without your name. The message itself is encrypted</td></tr>
 <tr><td>Tor, once you turn it on</td><td>The Tor Project and the Tor network</td><td>A download of Tor and a check that it works</td></tr>
 <tr><td>AI panel</td><td>The AI service you open</td><td>The same as if you opened it in a tab, plus whatever you write there</td></tr>
 </table></div>
-<p>This list describes Sumrak 3.9.0. Extensions you add may contact other services, so check their own policies.</p>
+<p>This list describes Sumrak 4. The previous version, 3.9, differs in two ways: it takes extensions from Google and Microsoft, and asks npm and GitHub about new engine versions. Extensions you add may contact other services, so check their own policies.</p>
 <h2>If you write to us</h2>
 <p>Reports on GitHub are public. Please don't post passwords, addresses or other private details there. GitHub stores what you write, and you can edit or delete it yourself.</p>
 <h2>Children</h2>
@@ -76,7 +81,7 @@
 <article lang="ru" data-title="Политика конфиденциальности">
 <h1>Политика конфиденциальности</h1>
 <p class="lead">Что Sumrak и его сайт знают о тебе и кто ещё может это видеть.</p>
-<p class="date">Действует с 27 декабря 2026 года</p>
+<p class="date">Действует с 28 декабря 2026 года</p>
 <p class="sum">Коротко: автор Sumrak не получает о тебе ничего. Нет ни аккаунтов, ни сбора статистики, ни рекламы. История, закладки и настройки остаются на твоём компьютере.</p>
 <h2>Кто стоит за Sumrak</h2>
 <p>Sumrak это бесплатный любительский проект одного частного человека, на GitHub он <a class="link" href="https://github.com/nikitowa">nikitowa</a>. Это не компания. Связаться с автором можно через <a class="link" href="https://github.com/nikitowa/Sumrak/issues">страницу Sumrak на GitHub</a>.</p>
@@ -92,22 +97,27 @@
 <p>Этот сайт не ставит cookie. Дольше одного захода он помнит только язык, и только если ты сам на него нажал. По правилам ЕС согласие на это не нужно, поэтому и закрывать нечего. Стереть это можно прямо здесь:</p>
 <p class="wipe"><button type="button" class="btn" data-wipe data-done="Стёрто. Теперь сайт ничего не помнит.">Стереть, что запомнил сайт</button></p>
 <h2>Браузер: что остаётся на компьютере</h2>
-<p>История, закладки, открытые вкладки, cookie, заметки, настройки и журнал ошибок лежат в твоём профиле Windows. Sumrak не отправляет их ни автору, ни кому-то ещё. При удалении Sumrak спросит, стереть ли и эти данные.</p>
+<p>История, закладки, сохранённые пароли, открытые вкладки, cookie, заметки, настройки и журнал ошибок лежат в твоём профиле Windows. Sumrak не отправляет их ни автору, ни кому-то ещё. При удалении Sumrak спросит, стереть ли и эти данные.</p>
 <h2>Браузер: с кем он связывается</h2>
 <p>Любой браузер общается с сайтами, которые ты открываешь, и у них свои правила. Кроме этого, сам Sumrak обращается к сервисам из таблицы. Каждый из них, как и любой сайт, видит твой IP-адрес.</p>
 <div class="tbl"><table>
 <tr><th>Зачем</th><th>Кто</th><th>Что получает</th></tr>
 <tr><td>Проверить новую версию Sumrak, примерно раз в день. Отключается в настройках</td><td>GitHub</td><td>Запрос файла с номером версии</td></tr>
-<tr><td>Проверить новый движок, раз в несколько дней</td><td>npm и GitHub</td><td>Запрос версии движка</td></tr>
 <tr><td>Списки для блокировки рекламы</td><td>GitHub и серверы авторов списков</td><td>Запрос списков</td></tr>
 <tr><td>Поиск из адресной строки</td><td>Поисковик, который ты выбрал, сначала это DuckDuckGo</td><td>Твой запрос, когда нажмёшь Enter. Подсказки при наборе берутся из твоей истории и закладок</td></tr>
 <tr><td>«Без вставок», на роликах YouTube</td><td>SponsorBlock</td><td>Первые 4 символа зашифрованного номера ролика, одинаковые у множества роликов</td></tr>
 <tr><td>Переводчик</td><td>Mozilla</td><td>Запрос языкового набора. Сам текст переводится на твоём компьютере</td></tr>
-<tr><td>Расширения, которые ты поставил, и их обновления</td><td>Google или Microsoft</td><td>Номер расширения и его версия</td></tr>
+<tr><td>Расширения и их обновления, в том числе uBlock Origin при первом запуске</td><td>Mozilla</td><td>Номер расширения и его версия</td></tr>
+<tr><td>Служебные данные движка: отозванные сертификаты, опасные расширения и подобное</td><td>Mozilla</td><td>Запрос списков</td></tr>
+<tr><td>Защита от опасных сайтов</td><td>Google и Mozilla</td><td>Запрос списков. Если адрес похож на адрес из списка, то и первые символы его зашифрованного вида</td></tr>
+<tr><td>Проверка скачанных программ, если они малоизвестны</td><td>Google</td><td>Адрес файла, его имя, размер и отпечаток</td></tr>
+<tr><td>Проверка сертификата сайта, иногда</td><td>Компания, которая его выдала</td><td>Номер сертификата</td></tr>
+<tr><td>Видеокодеки и просмотр защищённого видео</td><td>Mozilla, Cisco и Google</td><td>Запрос на скачивание</td></tr>
+<tr><td>Уведомления сайтов, если ты их разрешил</td><td>Mozilla</td><td>Адрес доставки без твоего имени. Само сообщение зашифровано</td></tr>
 <tr><td>Tor, когда ты его включишь</td><td>Tor Project и сеть Tor</td><td>Скачивание Tor и проверка, что он работает</td></tr>
 <tr><td>Панель «ИИ»</td><td>Сервис, который ты открыл</td><td>То же, что при открытии во вкладке, и то, что ты там напишешь</td></tr>
 </table></div>
-<p>Таблица описывает Sumrak 3.9.0. Расширения, которые ты добавишь, могут связываться с другими сервисами, смотри их собственные правила.</p>
+<p>Таблица описывает Sumrak 4. Прошлая версия, 3.9, отличается двумя вещами: расширения она берёт у Google и Microsoft, а о новом движке спрашивает npm и GitHub. Расширения, которые ты добавишь, могут связываться с другими сервисами, смотри их собственные правила.</p>
 <h2>Если ты нам пишешь</h2>
 <p>Сообщения на GitHub видны всем. Не пиши там пароли, адреса и другое личное. Написанное хранит GitHub, изменить или удалить это ты можешь сам.</p>
 <h2>Дети</h2>
@@ -128,7 +138,7 @@
 <article lang="zh-CN" data-title="隐私政策">
 <h1>隐私政策</h1>
 <p class="lead">Sumrak 及其网站了解你的哪些信息，以及还有谁能看到。</p>
-<p class="date">生效日期：2026 年 12 月 27 日</p>
+<p class="date">生效日期：2026 年 12 月 28 日</p>
 <p class="sum">简而言之：Sumrak 的作者不会收到任何关于你的信息。没有账号，没有统计，也没有广告。你的历史记录、书签和设置都保存在你的电脑上。</p>
 <h2>谁在开发 Sumrak</h2>
 <p>Sumrak 是由一位个人开发者制作的免费业余项目，他在 GitHub 上的名字是 <a class="link" href="https://github.com/nikitowa">nikitowa</a>。它不是一家公司。你可以通过 <a class="link" href="https://github.com/nikitowa/Sumrak/issues">GitHub 上的 Sumrak 页面</a> 联系作者。</p>
@@ -144,22 +154,27 @@
 <p>本站不设置任何 Cookie。唯一会在你离开后仍被记住的是语言，而且只在你点击选择之后才会保存。按照欧盟规则，这不需要征得同意，因此没有需要关闭的横幅。你可以在这里清除它：</p>
 <p class="wipe"><button type="button" class="btn" data-wipe data-done="已清除。本站现在什么都不记得了。">清除本站保存的内容</button></p>
 <h2>浏览器：哪些内容留在你的电脑上</h2>
-<p>历史记录、书签、打开的标签页、Cookie、笔记、设置和错误日志都保存在你的 Windows 用户目录中。Sumrak 不会把它们发送给作者或其他任何人。卸载 Sumrak 时，它会询问是否同时删除这些数据。</p>
+<p>历史记录、书签、保存的密码、打开的标签页、Cookie、笔记、设置和错误日志都保存在你的 Windows 用户目录中。Sumrak 不会把它们发送给作者或其他任何人。卸载 Sumrak 时，它会询问是否同时删除这些数据。</p>
 <h2>浏览器：它会联系谁</h2>
 <p>任何浏览器都会与你打开的网站通信，这些网站有各自的规则。除此之外，Sumrak 本身会联系下列服务。与任何网站一样，它们都能看到你的 IP 地址。</p>
 <div class="tbl"><table>
 <tr><th>用途</th><th>对象</th><th>对方收到什么</th></tr>
 <tr><td>检查 Sumrak 新版本，大约每天一次，可在设置中关闭</td><td>GitHub</td><td>对版本文件的请求</td></tr>
-<tr><td>检查新的引擎，每隔几天一次</td><td>npm 和 GitHub</td><td>对引擎版本的请求</td></tr>
 <tr><td>广告拦截列表</td><td>GitHub 和列表作者的服务器</td><td>对列表的请求</td></tr>
 <tr><td>地址栏搜索</td><td>你选择的搜索引擎，默认为 DuckDuckGo</td><td>按下回车后的搜索内容。输入时的提示来自你自己的历史记录和书签</td></tr>
 <tr><td>YouTube 视频的“跳过片段”</td><td>SponsorBlock</td><td>视频编号经加密后的前 4 个字符，许多视频的这几个字符相同</td></tr>
 <tr><td>翻译</td><td>Mozilla</td><td>对语言包的请求。文字在你的电脑上翻译</td></tr>
-<tr><td>你安装的扩展及其更新</td><td>Google 或 Microsoft</td><td>扩展的编号和版本</td></tr>
+<tr><td>扩展及其更新，包括首次启动时安装的 uBlock Origin</td><td>Mozilla</td><td>扩展的编号和版本</td></tr>
+<tr><td>引擎的服务数据：已吊销的证书、危险扩展等</td><td>Mozilla</td><td>对列表的请求</td></tr>
+<tr><td>防范危险网站</td><td>Google 和 Mozilla</td><td>对列表的请求。如果某个地址与列表中的相似，还包括其加密形式的前几个字符</td></tr>
+<tr><td>检查你下载的不常见程序</td><td>Google</td><td>文件的地址、名称、大小和指纹</td></tr>
+<tr><td>检查网站证书（有时）</td><td>签发证书的公司</td><td>证书编号</td></tr>
+<tr><td>视频编解码器和受保护视频的播放</td><td>Mozilla、Cisco 和 Google</td><td>下载请求</td></tr>
+<tr><td>网站通知（在你允许之后）</td><td>Mozilla</td><td>不含你姓名的投递地址，消息内容已加密</td></tr>
 <tr><td>Tor（在你开启之后）</td><td>Tor Project 和 Tor 网络</td><td>下载 Tor 并检查其是否正常工作</td></tr>
 <tr><td>AI 面板</td><td>你打开的 AI 服务</td><td>与在标签页中打开时相同，以及你在那里输入的内容</td></tr>
 </table></div>
-<p>本表适用于 Sumrak 3.9.0。你添加的扩展可能会联系其他服务，请查看它们各自的政策。</p>
+<p>本表适用于 Sumrak 4。之前的 3.9 版有两点不同：扩展来自 Google 和 Microsoft，并向 npm 和 GitHub 查询新的引擎版本。你添加的扩展可能会联系其他服务，请查看它们各自的政策。</p>
 <h2>如果你给我们留言</h2>
 <p>GitHub 上的反馈是公开的。请不要在那里发布密码、地址或其他私人信息。你写的内容由 GitHub 保存，你可以自行修改或删除。</p>
 <h2>儿童</h2>

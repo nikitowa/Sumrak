@@ -12,7 +12,7 @@ function speak(l, keep) {
   $('shot').src = `img/window-${lang}.webp`; $('shot').alt = w('shotAlt');
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   if (keep) try { localStorage.lang = lang; } catch {}
-  hour(); version(); names(); count();
+  hour(); version(); names(); views(); count();
 }
 const first = () => { const q = new URLSearchParams(location.search).get('lang'); if (WORDS[q]) return q; try { if (WORDS[localStorage.lang]) return localStorage.lang; } catch {} for (const x of navigator.languages || []) { const l = x.toLowerCase().slice(0, 2); if (WORDS[l]) return l; } return 'en'; };
 $('langs').onclick = e => e.target.dataset.lang && speak(e.target.dataset.lang, true);
@@ -58,6 +58,22 @@ const swatches = Object.keys(Horizon.PAL).map(c => { const b = el('button', { ty
 const kinds = Object.keys(KINDS).map(k => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.kind = k; repaint(); } }); $('kinds').append(b); return [k, b]; });
 function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed', String(mine.dataset.color === c)); b.setAttribute('aria-label', b.title = w(c)); } for (const [k, b] of kinds) { b.setAttribute('aria-pressed', String(mine.dataset.kind === k)); b.replaceChildren(Horizon.ball(document.createElement('canvas'), 34, { color: mine.dataset.color, kind: k }), w(KINDS[k])); } }
 const names = () => { picks(); for (const [s, a] of orbs) a.setAttribute('aria-label', a.title = s.id === 'top' ? 'Sumrak' : s.querySelector('h2').textContent); };
+
+// ---------- Прогулка по окнам браузера ----------
+let view = 0; const picksV = VIEWS.map(([id, pic], i) => { const b = el('button', { type: 'button', id: 'v-' + id, onclick: () => show(i) }, el('img', { src: `img/p/${pic}.webp`, alt: '', width: 32, height: 32 }), el('span')); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view'); $('pick').append(b); return b; });
+const shotOf = i => `img/s/${VIEWS[i][0]}-${lang}.webp`;
+function views() {
+  VIEWS.forEach((v, i) => { const b = picksV[i], on = i === view; b.lastChild.textContent = v[2][lang][0]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  const [name, text] = VIEWS[view][2][lang]; $('big').src = shotOf(view); $('big').alt = 'Sumrak: ' + name; $('tell').textContent = text; $('view').setAttribute('aria-labelledby', picksV[view].id); $('pick').setAttribute('aria-label', w('insideH'));
+}
+// Новое окно прилетает с той стороны, где лежит его планета
+async function show(i, focus) {
+  if (i === view) return; const dir = i > view ? 1 : -1, img = $('big'); view = i; const next = new Image(); next.src = shotOf(i);
+  if (focus) picksV[i].focus(); picksV[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' });
+  await next.decode().catch(() => {}); if (view !== i) return; views(); if (calm) return;
+  img.getAnimations().forEach(a => a.cancel()); img.animate([{ transform: `translateY(${dir * 7}%) scale(.97)`, opacity: .25 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.12,.72,.2,1)' });
+}
+$('pick').onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((view + d + VIEWS.length) % VIEWS.length, true); } };
 
 // ---------- Спящие вкладки ----------
 const beds = [...$('sleepers').children]; let bed = 0;

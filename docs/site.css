@@ -73,3 +73,17 @@ html[data-state=out] .soon,html:not([data-state=out]) .out,html[data-state=late]
 @media(max-width:620px){.soon>p,.out>p{font-size:17px}.hero .soon .act{flex-direction:column}.clock i{font-size:13px}}
 @media(max-height:760px) and (min-width:621px){.clock{margin-top:16px}.hero .clock span{font-size:44px}.hero .soon>p{margin-top:10px}.hero .soon .act{margin-top:16px}}
 .skip{position:fixed;left:14px;top:-80px;z-index:50;padding:12px 20px;border-radius:12px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none}.skip:focus{top:10px}main:focus{outline:none}
+
+/* прогулка по окнам: список планет слева, окно справа, как в настройках браузера */
+section.wide{max-width:1240px;width:100%}
+.deck{display:grid;grid-template-columns:208px minmax(0,1fr);gap:28px;width:100%;margin-top:34px;align-items:start}
+.pick{display:grid;gap:3px}
+.pick button{display:flex;align-items:center;gap:13px;height:46px;padding:0 14px 0 9px;border-radius:23px;font-size:15.5px;color:var(--mute);text-align:left;white-space:nowrap;text-shadow:var(--halo);transition:color .15s,background .15s}
+.pick img{width:32px;height:32px;object-fit:contain;transform:scale(.84);transition:transform .28s cubic-bezier(.2,.9,.3,1.3)}
+.pick button:hover{color:var(--text);background:rgb(40 49 61/.5)}.pick button:hover img{transform:scale(1) rotate(-14deg)}
+.pick [aria-selected=true]{color:var(--text);font-weight:600;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 30%,transparent),transparent)}.pick [aria-selected=true] img{transform:scale(1.12)}
+.view{margin:0;min-width:0}.view .shot{background:#04060d;aspect-ratio:2000/1220}.view .shot{max-width:max(420px,calc((100svh - 250px)*1.64))}.view figcaption{display:flex;align-items:center;min-height:46px;margin:0 4px 12px;font-size:17px;line-height:1.4;color:#C9D3E1;text-shadow:var(--halo)}
+#inside{padding-top:56px}#engine{padding-top:76px;justify-content:flex-start}#engine dl{margin-top:30px;gap:26px 60px}.tray .all{grid-column:1/-1;display:block;padding-top:14px;border-top:1px solid rgb(160 184 255/.13)}
+section>p.soon.fine{margin-top:12px}
+@media(max-width:1000px){.deck{grid-template-columns:minmax(0,1fr);gap:18px}.pick{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px;scrollbar-width:none}.pick button{flex:none}}
+@media(max-width:620px){.view .shot{border-radius:9px}.view figcaption{font-size:16px}}
