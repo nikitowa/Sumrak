@@ -1,4 +1,4 @@
-// Сайт Sumrak. Космос рисуют те же файлы, что и в браузере: space.js и horizon.js
+// Сайт Sumrak. Звёзды рисует тот же файл, что и в браузере: space.js, планеты лежат в planets.js
 const REPO = 'nikitowa/Sumrak', GIVE = ''; // GIVE: ссылка на страницу поддержки. Пустая: кнопки нет
 const $ = id => document.getElementById(id), root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
@@ -18,16 +18,18 @@ const first = () => { const q = new URLSearchParams(location.search).get('lang')
 $('langs').onclick = e => e.target.dataset.lang && speak(e.target.dataset.lang, true);
 
 // ---------- Час у того, кто смотрит ----------
-function hour() { const d = new Date(), e = Horizon.sun(d).e, t = d.toLocaleTimeString({ en: 'en-GB', ru: 'ru', zh: 'zh-CN' }[lang], { hour: '2-digit', minute: '2-digit' }); $('hour').textContent = w(e > .22 ? 'hourDay' : e > -.3 ? 'hourDusk' : 'hourNight', { t }); }
+function hour() { const d = new Date(), e = Planets.sun(d).e, t = d.toLocaleTimeString({ en: 'en-GB', ru: 'ru', zh: 'zh-CN' }[lang], { hour: '2-digit', minute: '2-digit' }); $('hour').textContent = w(e > .22 ? 'hourDay' : e > -.3 ? 'hourDusk' : 'hourNight', { t }); }
 
 // ---------- Планеты ----------
 const sky = $('sky'), sections = [...document.querySelectorAll('main section')], stops = sections.filter(s => !('same' in s.dataset));
-const theme = s => ({ color: s.dataset.color, kind: s.dataset.kind }), key = t => t.color + t.kind;
+const theme = s => ({ color: s.dataset.color, kind: s.dataset.kind }), key = t => Planets.file(t);
 let here = sections[0], shown = '', flying = false;
 sky.append(Space.canvas());
-function draw(t) { const c = el('canvas', { className: 'planet' }); sky.append(c); Horizon.draw(c, innerWidth, innerHeight, false, undefined, t); return c; }
+function draw(t) { const c = Planets.big(t); sky.append(c); return c; }
+// соседние планеты подгружаем заранее, чтобы перелёт не ждал сеть
+const near = () => { const i = stops.indexOf(here); for (const s of [stops[i + 1], stops[i - 1]]) if (s) new Image().src = Planets.file(theme(s)); };
 let planet = draw(theme(here)); shown = key(theme(here));
-const tint = t => root.style.setProperty('--accent', Horizon.PAL[t.color].accent);
+const tint = t => root.style.setProperty('--accent', Planets.COLORS[t.color]);
 // Перелёт как в браузере: старая уходит за край, звёзды тянутся, навстречу поднимается новая
 async function fly(dir) {
   if (flying) return; const t = theme(here), k = key(t); if (k === shown) return tint(t);
@@ -36,27 +38,25 @@ async function fly(dir) {
   flying = true; const old = planet, D = 900, go = (e, a, o) => e.animate(a, { fill: 'both', ...o }).finished.catch(() => {});
   Space.warp(dir, D * 1.05);
   const out = go(old, [{ transform: 'none' }, { transform: `translate(${-dir * 26}%,44%) rotate(${-dir * 9}deg)` }], { duration: D * .5, easing: 'cubic-bezier(.55,.02,.85,.45)' });
-  await new Promise(r => setTimeout(r, D * .36)); planet = draw(t);
+  await new Promise(r => setTimeout(r, D * .36)); planet = Planets.big(t); await Promise.race([planet.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]); sky.append(planet);
   const into = go(planet, [{ transform: `translate(${dir * 26}%,46%) rotate(${dir * 9}deg)` }, { transform: 'none' }], { duration: D * .6, easing: 'cubic-bezier(.12,.62,.2,1)' });
-  await out; old.width = old.height = 0; old.remove(); await into; planet.getAnimations().forEach(a => a.cancel());
+  await out; old.remove(); await into; planet.getAnimations().forEach(a => a.cancel()); near();
   flying = false; if (key(theme(here)) !== shown) fly(dir);
 }
 const orbs = new Map(stops.map(s => { const a = el('a', { href: '#' + s.id, className: s.classList.contains('soon') ? 'soon' : '' }); $('orbs').append(a); return [s, a]; }));
-const paintOrbs = () => { for (const [s, a] of orbs) a.replaceChildren(Horizon.ball(document.createElement('canvas'), 30, theme(s))); };
+const paintOrbs = () => { for (const [s, a] of orbs) a.replaceChildren(Planets.ball(theme(s), 32)); };
 function arrive(s) {
   if (s === here) return; const dir = sections.indexOf(s) > sections.indexOf(here) ? 1 : -1; here = s; mark(); fly(dir); if (s.id === 'memory') doze();
 }
 function mark() { const stop = 'same' in here.dataset ? sections[0] : here; for (const [s, a] of orbs) { a.classList.toggle('on', s === stop); s === stop ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } for (const a of document.querySelectorAll('.tab')) a.classList.toggle('on', a.getAttribute('href') === '#' + stop.id); }
 const seen = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) arrive(e.target); }, { rootMargin: '-50% 0px -49.900% 0px' }); sections.forEach(s => seen.observe(s));
-let later = 0, size = [innerWidth, innerHeight]; addEventListener('resize', () => { clearTimeout(later); later = setTimeout(() => { // телефон прячет адресную строку: ради этого не перерисовываем
-  if (innerWidth === size[0] && Math.abs(innerHeight - size[1]) < 140) return; size = [innerWidth, innerHeight]; if (!flying) Horizon.draw(planet, innerWidth, innerHeight, false, undefined, theme(here)); }, 200); });
 
 // ---------- Раскрась планету ----------
 const mine = $('planets'), KINDS = { earth: 'cities', gas: 'rings', ice: 'ice', lava: 'lava', moon: 'moon' };
-function repaint() { shown = key(theme(mine)); if (!flying) Horizon.draw(planet, innerWidth, innerHeight, false, undefined, theme(mine)); else shown = ''; tint(theme(mine)); paintOrbs(); picks(); }
-const swatches = Object.keys(Horizon.PAL).map(c => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.color = c; repaint(); } }); b.style.setProperty('--c', Horizon.PAL[c].accent); $('colors').append(b); return [c, b]; });
+function repaint() { shown = key(theme(mine)); if (!flying) { const n = Planets.big(theme(mine)), old = planet; planet = n; n.decode().catch(() => {}).then(() => { if (planet === n) { sky.append(n); if (!calm) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); setTimeout(() => old.remove(), 260); } else old.remove(); }); } else shown = ''; tint(theme(mine)); paintOrbs(); picks(); }
+const swatches = Object.keys(Planets.COLORS).map(c => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.color = c; repaint(); } }); b.style.setProperty('--c', Planets.COLORS[c]); $('colors').append(b); return [c, b]; });
 const kinds = Object.keys(KINDS).map(k => { const b = el('button', { type: 'button', onclick: () => { mine.dataset.kind = k; repaint(); } }); $('kinds').append(b); return [k, b]; });
-function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed', String(mine.dataset.color === c)); b.setAttribute('aria-label', b.title = w(c)); } for (const [k, b] of kinds) { b.setAttribute('aria-pressed', String(mine.dataset.kind === k)); b.replaceChildren(Horizon.ball(document.createElement('canvas'), 34, { color: mine.dataset.color, kind: k }), w(KINDS[k])); } }
+function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed', String(mine.dataset.color === c)); b.setAttribute('aria-label', b.title = w(c)); } for (const [k, b] of kinds) { b.setAttribute('aria-pressed', String(mine.dataset.kind === k)); b.replaceChildren(Planets.ball({ color: mine.dataset.color, kind: k }, 40), w(KINDS[k])); } }
 const names = () => { picks(); for (const [s, a] of orbs) a.setAttribute('aria-label', a.title = s.id === 'top' ? 'Sumrak' : s.querySelector('h2').textContent); };
 
 // ---------- Прогулка по окнам браузера ----------
@@ -103,4 +103,4 @@ async function look() {
 look(); setInterval(() => { if (Date.now() > RELEASE && !document.hidden) look(); }, 120000); setInterval(count, 1000);
 if (GIVE) { $('give').href = GIVE; $('give').hidden = false; }
 
-paintOrbs(); tint(theme(here)); mark(); speak(first()); setInterval(hour, 30000);
+paintOrbs(); tint(theme(here)); mark(); speak(first()); setInterval(hour, 30000); addEventListener('load', () => setTimeout(near, 600));

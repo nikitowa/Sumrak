@@ -7,7 +7,7 @@
 #how{margin:26px 0 0;padding:20px 22px;border-radius:15px;background:rgb(26 33 48/.94)}#how p{margin:0 0 16px}
 #shop ul{list-style:none;margin:10px 0 0;padding:0}
 #shop li{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:2px 18px;align-items:center;padding:20px 0;border-top:1px solid rgb(160 184 255/.13)}#shop li:first-child{border:0}
-.ball{position:relative;width:60px;height:60px;grid-row:span 2}.ball canvas{display:block}.ball svg{position:absolute;inset:17px;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgb(0 0 0/.75))}
+.ball{position:relative;width:60px;height:60px;grid-row:span 2}.ball .orb{display:block;filter:brightness(.62) saturate(1.15)}.ball svg{position:absolute;inset:17px;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgb(0 0 0/.75))}
 #shop li h3{grid-column:2;margin:0;align-self:end;font-size:18px;font-weight:600;line-height:1.35}#shop li p{grid-column:2;margin:0;align-self:start;font-size:15.5px;line-height:1.5;color:var(--mute)}
 .do{grid-column:3;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:112px}.do button{min-height:38px;padding:0 16px;border-radius:10px;font-size:15px;white-space:nowrap}
 .do .go{background:var(--accent);color:var(--ink);font-weight:600}.do .go:hover{filter:brightness(1.1)}.do .off{min-height:30px;font-size:14px;color:var(--mute)}.do .off:hover{color:var(--text)}.do .no{background:#F0796B;color:#1b0b08;font-weight:600}.do span{text-align:center;font-size:15px;font-weight:600;color:#5CC8A5}.do button[disabled]{opacity:.6;cursor:default}

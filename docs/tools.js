@@ -56,7 +56,7 @@ function row(i, n, ext) {
     else if (!me?.installed) put.append(btn(w.add, 'go', () => act('install', i.id)));
     else put.append(me.update ? btn(w.up, 'go', () => act('install', i.id)) : me.enabled ? el('span', { textContent: w.on }) : btn(w.wake, 'go', () => act('toggle', i.id)), btn(w.off, 'off', () => { asked = i.id; failed = ''; draw(); }));
   }
-  return el('li', {}, el('div', { className: 'ball' }, Horizon.ball(document.createElement('canvas'), size, { color, kind }), icon(i.icon)), el('h3', { textContent: name }), el('p', { textContent: about }), (app || ext) && put, (asked === i.id || failed === i.id) && el('p', { className: 'warn', textContent: asked === i.id ? w.warn : w.fail }));
+  return el('li', {}, el('div', { className: 'ball' }, Planets.ball({ color, kind }, size), icon(i.icon)), el('h3', { textContent: name }), el('p', { textContent: about }), (app || ext) && put, (asked === i.id || failed === i.id) && el('p', { className: 'warn', textContent: asked === i.id ? w.warn : w.fail }));
 }
 const list = base => items.filter(i => OWN.includes(i) === base).map((i, n) => row(i, n));
 function draw() { const k = document.activeElement?.dataset?.k; $('list').replaceChildren(...list(false)); $('baseList').replaceChildren(...list(true)); $('addList').replaceChildren(...ADDONS.map((i, n) => row(i, n + 4, true))); if (k) (document.querySelector(`[data-k="${k}"]`) || [...document.querySelectorAll(`[data-k^="${k.replace(/(go|off|no)$/, '')}"]`)][0])?.focus(); }
