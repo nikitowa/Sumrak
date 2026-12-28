@@ -13,7 +13,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #sky canvas{position:absolute;inset:0;width:100%;height:100%}
 /* шар намного больше экрана, видна только макушка. Место считает сам CSS, поэтому при повороте и прокрутке на телефоне ничего не прыгает */
 .planet{--R:max(112vw,980px);--up:.07;position:absolute;width:calc(var(--R)*1.16);max-width:none;height:auto;left:calc(50% - var(--R)*.58);top:calc(100% - clamp(118px,23.5vh,210px) - var(--R)*var(--up));user-select:none;will-change:transform}
-.planet.gas{--up:.17}.orb{display:block;object-fit:contain}
+.planet.gas{--up:.12}.orb{display:block;object-fit:contain}
 
 /* полоса вкладок, как в браузере */
 #bar{position:fixed;inset:0 0 auto;z-index:5;height:48px;display:flex;align-items:center;gap:2px;padding:0 14px;background:linear-gradient(rgb(5 7 14/.86),rgb(5 7 14/.5) 70%,transparent)}
@@ -93,5 +93,5 @@ section>p.soon.fine{margin-top:12px}
 /* низ планеты уходит в тень: край горит, а текст поверх читается */
 #sky::after{content:"";position:absolute;inset:auto 0 0;height:clamp(118px,23.5vh,210px);background:linear-gradient(transparent 8%,rgb(4 6 13/.82))}
 .hero .hour{width:fit-content;padding:8px 20px;border-radius:20px;background:rgb(5 7 14/.62)}#look .mid{padding:8px 22px;border-radius:22px;background:rgb(5 7 14/.62);max-width:none}
-#planets{padding-bottom:clamp(280px,41vh,400px)}
+#planets{padding-bottom:clamp(250px,36vh,350px)}
 @media(max-width:620px){.hero .hour{width:auto;margin:0 24px;padding:8px 16px}}
