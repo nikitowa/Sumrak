@@ -10,8 +10,6 @@ English · [Русский](README.ru.md) · [中文](README.zh-CN.md)
 
 <img src="img/home.webp" alt="Sumrak start page: a view of a planet from orbit" width="820">
 
-**Sumrak 4 comes out on 29 December 2026.** Until then the link above leads to the previous version, 3.9.
-
 </div>
 
 *Sumrak* means "twilight". The start page is a view from orbit, and the band of twilight on the planet's edge follows your real time of day. At night the cities light up.

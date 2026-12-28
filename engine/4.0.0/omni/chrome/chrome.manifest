@@ -1,0 +1,63 @@
+content remote remote/content/
+content extensions toolkit/content/extensions/
+content gfxsanity toolkit/content/gfxsanity/
+content global toolkit/content/global/ contentaccessible=yes
+content mozapps toolkit/content/mozapps/
+content passwordmgr toolkit/content/passwordmgr/
+skin global classic/1.0 toolkit/skin/classic/global/
+skin help classic/1.0 toolkit/skin/classic/help/
+skin mozapps classic/1.0 toolkit/skin/classic/mozapps/
+content pippki pippki/content/pippki/
+locale alerts en-US en-US/locale/en-US/alerts/
+locale autoconfig en-US en-US/locale/en-US/autoconfig/
+locale global en-US en-US/locale/en-US/global/
+locale global-platform en-US en-US/locale/en-US/global-platform/mac/ os=Darwin
+locale global-platform en-US en-US/locale/en-US/global-platform/unix/ os=LikeUnix os=Android
+locale global-platform en-US en-US/locale/en-US/global-platform/win/ os=WINNT
+locale mozapps en-US en-US/locale/en-US/mozapps/
+locale necko en-US en-US/locale/en-US/necko/
+locale passwordmgr en-US en-US/locale/en-US/passwordmgr/
+locale pipnss en-US en-US/locale/en-US/pipnss/
+locale pippki en-US en-US/locale/en-US/pippki/
+locale places en-US en-US/locale/en-US/places/
+override chrome://mozapps/skin/extensions/category-dictionaries.svg chrome://mozapps/skin/extensions/dictionaryGeneric.svg
+override chrome://mozapps/skin/extensions/category-languages.svg chrome://mozapps/skin/extensions/localeGeneric.svg
+override chrome://mozapps/skin/extensions/category-themes.svg chrome://mozapps/skin/extensions/themeGeneric.svg
+override chrome://mozapps/skin/extensions/localeGeneric.svg chrome://mozapps/skin/extensions/dictionaryGeneric.svg
+override chrome://mozapps/skin/xpinstall/xpinstallItemGeneric.png chrome://mozapps/skin/extensions/extensionGeneric.svg
+resource autofill toolkit/res/autofill/
+resource content-accessible resource://gre/contentaccessible/ contentaccessible=yes
+resource default-theme toolkit/content/mozapps/extensions/default-theme/
+resource gfxsanity toolkit/res/gfxsanity/
+resource gre-resources toolkit/res/
+resource messaging-system toolkit/res/messaging-system/
+resource nimbus toolkit/res/nimbus/
+resource normandy toolkit/res/normandy/
+resource normandy-content toolkit/res/normandy/content/ contentaccessible=yes
+resource normandy-vendor toolkit/res/normandy/vendor/ contentaccessible=yes
+resource passwordmgr toolkit/passwordmgr/
+resource pdf.js pdfjs/content/
+locale alerts ru ru/locale/ru/alerts/
+locale autoconfig ru ru/locale/ru/autoconfig/
+locale global ru ru/locale/ru/global/
+locale global-platform ru ru/locale/ru/global-platform/mac/ os=Darwin
+locale global-platform ru ru/locale/ru/global-platform/unix/ os=LikeUnix os=Android
+locale global-platform ru ru/locale/ru/global-platform/win/ os=WINNT
+locale mozapps ru ru/locale/ru/mozapps/
+locale necko ru ru/locale/ru/necko/
+locale passwordmgr ru ru/locale/ru/passwordmgr/
+locale pipnss ru ru/locale/ru/pipnss/
+locale pippki ru ru/locale/ru/pippki/
+locale places ru ru/locale/ru/places/
+locale alerts zh-CN zh-CN/locale/zh-CN/alerts/
+locale autoconfig zh-CN zh-CN/locale/zh-CN/autoconfig/
+locale global zh-CN zh-CN/locale/zh-CN/global/
+locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/mac/ os=Darwin
+locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/unix/ os=LikeUnix os=Android
+locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/win/ os=WINNT
+locale mozapps zh-CN zh-CN/locale/zh-CN/mozapps/
+locale necko zh-CN zh-CN/locale/zh-CN/necko/
+locale passwordmgr zh-CN zh-CN/locale/zh-CN/passwordmgr/
+locale pipnss zh-CN zh-CN/locale/zh-CN/pipnss/
+locale pippki zh-CN zh-CN/locale/zh-CN/pippki/
+locale places zh-CN zh-CN/locale/zh-CN/places/
