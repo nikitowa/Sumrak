@@ -11,6 +11,6 @@ const Planets = (() => {
   const COLORS = { blue: '#6DB3F2', violet: '#B08AF6', amber: '#F2B544', green: '#5CC8A5', red: '#F0796B', pink: '#E88BB4', teal: '#5CCBDA', silver: '#A9B8CE' };
   const img = (src, cls) => { const i = new Image(); i.src = src; i.alt = ''; i.className = cls; i.draggable = false; return i; };
   // у синей Земли есть день и ночь: берём ту, что сейчас за окном
-  const file = t => { const e = t.kind === 'earth' && t.color === 'blue' ? sun(new Date()).e : 0; return `img/planets/${t.kind}-${t.color}${e > .22 ? '-day' : e < -.3 ? '-night' : ''}.webp?v=2`; };
-  return { sun, COLORS, file, big: t => img(file(t), 'planet ' + t.kind), ball: (t, size) => { const i = img(`img/planets/${t.kind}-${t.color}-s.webp`, 'orb'); i.width = i.height = size; return i; } };
+  const file = t => { const e = t.kind === 'earth' && t.color === 'blue' ? sun(new Date()).e : 0; return `img/planets/${t.kind}-${t.color}${e > .22 ? '-day' : e < -.3 ? '-night' : ''}.webp?v=3`; };
+  return { sun, COLORS, file, big: t => img(file(t), 'planet ' + t.kind), ball: (t, size) => { const i = img(`img/planets/${t.kind}-${t.color}-s.webp?v=3`, 'orb'); i.width = i.height = size; return i; } };
 })();

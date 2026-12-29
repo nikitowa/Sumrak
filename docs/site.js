@@ -9,10 +9,10 @@ let lang = 'en'; const w = (k, v = {}) => (WORDS[lang][k] ?? WORDS.en[k] ?? '').
 function speak(l, keep) {
   lang = WORDS[l] ? l : 'en'; root.lang = { en: 'en', ru: 'ru', zh: 'zh-CN' }[lang]; document.title = w('title');
   for (const e of all) e.innerHTML = w(e.dataset.t);
-  $('shot').src = `img/window-${lang}.webp?v=2`; $('shot').alt = w('shotAlt');
+  $('shot').src = `img/window-${lang}.webp?v=3`; $('shot').alt = w('shotAlt');
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   if (keep) try { localStorage.lang = lang; } catch {}
-  hour(); version(); names(); views(); count();
+  hour(); version(); names(); views();
 }
 const first = () => { const q = new URLSearchParams(location.search).get('lang'); if (WORDS[q]) return q; try { if (WORDS[localStorage.lang]) return localStorage.lang; } catch {} for (const x of navigator.languages || []) { const l = x.toLowerCase().slice(0, 2); if (WORDS[l]) return l; } return 'en'; };
 $('langs').onclick = e => e.target.dataset.lang && speak(e.target.dataset.lang, true);
@@ -60,8 +60,8 @@ function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed
 const names = () => { picks(); for (const [s, a] of orbs) a.setAttribute('aria-label', a.title = s.id === 'top' ? 'Sumrak' : s.querySelector('h2').textContent); };
 
 // ---------- Прогулка по окнам браузера ----------
-let view = 0; const picksV = VIEWS.map(([id, pic], i) => { const b = el('button', { type: 'button', id: 'v-' + id, onclick: () => show(i) }, el('img', { src: `img/p/${pic}.webp`, alt: '', width: 32, height: 32 }), el('span')); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view'); $('pick').append(b); return b; });
-const shotOf = i => `img/s/${VIEWS[i][0]}-${lang}.webp?v=2`;
+let view = 0; const picksV = VIEWS.map(([id, pic], i) => { const b = el('button', { type: 'button', id: 'v-' + id, onclick: () => show(i) }, el('img', { src: `img/p/${pic}.webp?v=3`, alt: '', width: 32, height: 32 }), el('span')); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view'); $('pick').append(b); return b; });
+const shotOf = i => `img/s/${VIEWS[i][0]}-${lang}.webp?v=3`;
 function views() {
   VIEWS.forEach((v, i) => { const b = picksV[i], on = i === view; b.lastChild.textContent = v[2][lang][0]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
   const [name, text] = VIEWS[view][2][lang]; $('big').src = shotOf(view); $('big').alt = 'Sumrak: ' + name; $('tell').textContent = text; $('view').setAttribute('aria-labelledby', picksV[view].id); $('pick').setAttribute('aria-label', w('insideH'));
@@ -80,16 +80,7 @@ const beds = [...$('sleepers').children]; let bed = 0;
 function doze() { clearTimeout(bed); const awake = beds.filter(b => !b.matches('.loud,.off,.now')); if (!awake.length) return; bed = setTimeout(() => { awake[0].classList.add('off'); doze(); }, calm ? 0 : 1100); }
 beds.forEach(b => { b.onclick = () => { beds.forEach(x => x.classList.remove('now')); b.classList.remove('off'); b.classList.add('now'); doze(); }; }); beds[0].classList.add('now');
 
-// ---------- Отсчёт до релиза: 29 декабря 2026, полночь по Бухаресту. Каждому показываем его время ----------
-const RELEASE = Date.UTC(2026, 11, 28, 22), LOC = { en: 'en-GB', ru: 'ru', zh: 'zh-CN' }, clocks = [...document.querySelectorAll('.clock')];
-function count() {
-  if (root.dataset.state === 'out') return; const left = Math.max(0, Math.ceil((RELEASE - Date.now()) / 1000)), n = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 }, form = new Intl.PluralRules(lang), u = WORDS[lang].units;
-  if (!left) root.dataset.state = 'late';
-  for (const c of clocks) for (const k in n) { c.querySelector(`[data-n=${k}]`).textContent = k === 'd' ? n[k] : String(n[k]).padStart(2, '0'); c.querySelector(`[data-u=${k}]`).textContent = u[k][form.select(n[k])] || u[k].other; }
-  const t = new Date(RELEASE).toLocaleString(LOC[lang], { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); for (const e of document.querySelectorAll('.when')) e.textContent = left ? w('whenIs', { t }) : w('late');
-}
-
-// ---------- Скачать: кнопка появляется сама, когда на GitHub выходит версия 4 или новее ----------
+// ---------- Скачать: кнопка сразу ведёт на файл последней версии. GitHub не ответил: на страницу выпусков ----------
 let last = null; const pc = /Windows/.test(navigator.userAgent), fresh = x => parseInt(x?.v) >= 4 && x.url.startsWith(`https://github.com/${REPO}/`);
 function version() { $('ver').textContent = !pc ? w('only') : last ? w('ver', { v: last.v, s: last.s }) : w('need'); }
 async function look() {
@@ -98,9 +89,9 @@ async function look() {
     const r = await (await fetch(`https://api.github.com/repos/${REPO}/releases/latest`)).json(), a = r.assets?.find(a => /^Sumrak-(Setup-)?\d.*\.exe$/i.test(a.name));
     if (a) { x = { v: r.tag_name.replace(/^v/, ''), s: Math.round(a.size / 1048576), url: a.browser_download_url }; if (fresh(x)) try { sessionStorage.last = JSON.stringify(x); } catch {} }
   } catch {}
-  if (!fresh(x)) return; last = x; root.dataset.state = 'out'; if (pc) document.querySelectorAll('[data-get]').forEach(a => { a.href = last.url; }); version();
+  if (!fresh(x)) return; last = x; if (pc) document.querySelectorAll('[data-get]').forEach(a => { a.href = last.url; }); version();
 }
-look(); setInterval(() => { if (Date.now() > RELEASE && !document.hidden) look(); }, 120000); setInterval(count, 1000);
+look();
 if (GIVE) { $('give').href = GIVE; $('give').hidden = false; }
 
 paintOrbs(); tint(theme(here)); mark(); speak(first()); setInterval(hour, 30000); addEventListener('load', () => setTimeout(near, 600));
