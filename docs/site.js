@@ -9,7 +9,7 @@ let lang = 'en'; const w = (k, v = {}) => (WORDS[lang][k] ?? WORDS.en[k] ?? '').
 function speak(l, keep) {
   lang = WORDS[l] ? l : 'en'; root.lang = { en: 'en', ru: 'ru', zh: 'zh-CN' }[lang]; document.title = w('title');
   for (const e of all) e.innerHTML = w(e.dataset.t);
-  $('shot').src = `img/window-${lang}.webp?v=3`; $('shot').alt = w('shotAlt');
+  $('shot').src = `img/window-${lang}.webp?v=4`; $('shot').alt = w('shotAlt');
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   if (keep) try { localStorage.lang = lang; } catch {}
   hour(); version(); names(); views();
@@ -60,8 +60,8 @@ function picks() { for (const [c, b] of swatches) { b.setAttribute('aria-pressed
 const names = () => { picks(); for (const [s, a] of orbs) a.setAttribute('aria-label', a.title = s.id === 'top' ? 'Sumrak' : s.querySelector('h2').textContent); };
 
 // ---------- Прогулка по окнам браузера ----------
-let view = 0; const picksV = VIEWS.map(([id, pic], i) => { const b = el('button', { type: 'button', id: 'v-' + id, onclick: () => show(i) }, el('img', { src: `img/p/${pic}.webp?v=3`, alt: '', width: 32, height: 32 }), el('span')); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view'); $('pick').append(b); return b; });
-const shotOf = i => `img/s/${VIEWS[i][0]}-${lang}.webp?v=3`;
+let view = 0; const picksV = VIEWS.map(([id, pic], i) => { const b = el('button', { type: 'button', id: 'v-' + id, onclick: () => show(i) }, el('img', { src: `img/p/${pic}.webp?v=4`, alt: '', width: 32, height: 32 }), el('span')); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view'); $('pick').append(b); return b; });
+const shotOf = i => `img/s/${VIEWS[i][0]}-${lang}.webp?v=4`;
 function views() {
   VIEWS.forEach((v, i) => { const b = picksV[i], on = i === view; b.lastChild.textContent = v[2][lang][0]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
   const [name, text] = VIEWS[view][2][lang]; $('big').src = shotOf(view); $('big').alt = 'Sumrak: ' + name; $('tell').textContent = text; $('view').setAttribute('aria-labelledby', picksV[view].id); $('pick').setAttribute('aria-label', w('insideH'));
