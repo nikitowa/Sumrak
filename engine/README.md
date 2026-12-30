@@ -2,7 +2,7 @@
 
 Sumrak 4 is built on the official files of Firefox ESR 153.9.0. Most of the engine is untouched. This folder holds the engine source files that Sumrak changes, as the Mozilla Public License 2.0 requires.
 
-Each version has its own folder, for example `4.0.1`:
+Each version has its own folder, for example `4.0.2`:
 
 - `omni` and `browser-omni`: the changed files as they ship in that version, with their original paths inside the engine's `omni.ja` and `browser/omni.ja`.
 - `changes.diff`: the same changes compared with the original files.

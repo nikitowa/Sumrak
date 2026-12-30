@@ -1,0 +1,278 @@
+--- a/omni.ja/chrome/chrome.manifest
++++ b/omni.ja/chrome/chrome.manifest
+@@ -37,3 +37,27 @@
+ resource normandy-vendor toolkit/res/normandy/vendor/ contentaccessible=yes
+ resource passwordmgr toolkit/passwordmgr/
+ resource pdf.js pdfjs/content/
++locale alerts ru ru/locale/ru/alerts/
++locale autoconfig ru ru/locale/ru/autoconfig/
++locale global ru ru/locale/ru/global/
++locale global-platform ru ru/locale/ru/global-platform/mac/ os=Darwin
++locale global-platform ru ru/locale/ru/global-platform/unix/ os=LikeUnix os=Android
++locale global-platform ru ru/locale/ru/global-platform/win/ os=WINNT
++locale mozapps ru ru/locale/ru/mozapps/
++locale necko ru ru/locale/ru/necko/
++locale passwordmgr ru ru/locale/ru/passwordmgr/
++locale pipnss ru ru/locale/ru/pipnss/
++locale pippki ru ru/locale/ru/pippki/
++locale places ru ru/locale/ru/places/
++locale alerts zh-CN zh-CN/locale/zh-CN/alerts/
++locale autoconfig zh-CN zh-CN/locale/zh-CN/autoconfig/
++locale global zh-CN zh-CN/locale/zh-CN/global/
++locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/mac/ os=Darwin
++locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/unix/ os=LikeUnix os=Android
++locale global-platform zh-CN zh-CN/locale/zh-CN/global-platform/win/ os=WINNT
++locale mozapps zh-CN zh-CN/locale/zh-CN/mozapps/
++locale necko zh-CN zh-CN/locale/zh-CN/necko/
++locale passwordmgr zh-CN zh-CN/locale/zh-CN/passwordmgr/
++locale pipnss zh-CN zh-CN/locale/zh-CN/pipnss/
++locale pippki zh-CN zh-CN/locale/zh-CN/pippki/
++locale places zh-CN zh-CN/locale/zh-CN/places/
+--- a/omni.ja/chrome/toolkit/skin/classic/global/design-system/tokens-brand.css
++++ b/omni.ja/chrome/toolkit/skin/classic/global/design-system/tokens-brand.css
+@@ -96,3 +96,6 @@
+     }
+   }
+ }
++
++/* цвета Sumrak для внутренних страниц */
++:root,:host(.anonymous-content-host){--background-color-canvas:light-dark(#fff,#0F1420);--background-color-box:light-dark(#fff,#181F2E);--color-accent-primary:light-dark(#1F6FBF,#6DB3F2);--color-accent-primary-hover:light-dark(#1A5FA5,#8CC4F6);--color-accent-primary-active:light-dark(#154F8A,#A9D3F9);--color-accent-primary-selected:light-dark(#1F6FBF,#6DB3F2);--border-color:light-dark(#C4CEDA,#36415A);--border-color-deemphasized:light-dark(#DDE4EC,#28324A)}
+--- a/omni.ja/modules/ServiceRequest.sys.mjs
++++ b/omni.ja/modules/ServiceRequest.sys.mjs
+@@ -88,7 +88,7 @@
+     Services.policies &&
+     Services.policies.status === Services.policies.ACTIVE
+   ) {
+-    let policies = Services.policies.getActivePolicies()?.filter(p => p.Proxy);
++    let policies = [Services.policies.getActivePolicies()].filter(p => p?.Proxy);
+     if (policies?.length) {
+       return {
+         source: "policy",
+--- a/omni.ja/modules/handlers/HandlerList.sys.mjs
++++ b/omni.ja/modules/handlers/HandlerList.sys.mjs
+@@ -87,14 +87,6 @@
+       mailto: {
+         handlers: [
+           {
+-            name: "Яндекс.Почта",
+-            uriTemplate: "https://mail.yandex.ru/compose?mailto=%s",
+-          },
+-          {
+-            name: "Mail.Ru",
+-            uriTemplate: "https://e.mail.ru/cgi-bin/sentmsg?mailto=%s",
+-          },
+-          {
+             name: "Gmail",
+             uriTemplate: "https://mail.google.com/mail/?extsrc=mailto&url=%s",
+           },
+@@ -155,14 +147,6 @@
+       mailto: {
+         handlers: [
+           {
+-            name: "Яндекс.Почту",
+-            uriTemplate: "https://mail.yandex.ru/compose?mailto=%s",
+-          },
+-          {
+-            name: "Mail.Ru",
+-            uriTemplate: "https://e.mail.ru/cgi-bin/sentmsg?mailto=%s",
+-          },
+-          {
+             name: "Gmail",
+             uriTemplate: "https://mail.google.com/mail/?extsrc=mailto&url=%s",
+           },
+@@ -195,10 +179,6 @@
+             name: "Gmail",
+             uriTemplate: "https://mail.google.com/mail/?extsrc=mailto&url=%s",
+           },
+-          {
+-            name: "Mail.Ru",
+-            uriTemplate: "https://e.mail.ru/cgi-bin/sentmsg?mailto=%s",
+-          },
+         ],
+       },
+     },
+--- a/omni.ja/modules/sessionstore/PrivacyFilter.sys.mjs
++++ b/omni.ja/modules/sessionstore/PrivacyFilter.sys.mjs
+@@ -106,6 +106,11 @@
+    *        The given object will be modified.
+    */
+   filterPrivateWindowsAndTabs(browserState) {
++    // Вкладки Tor на диск не пишем: 9050 это номер их отсека
++    for (const w of [...(browserState.windows || []), ...(browserState._closedWindows || [])]) {
++      if (w.tabs?.some(t => t.userContextId === 9050)) { const sel = w.tabs[(w.selected || 1) - 1]; w.tabs = w.tabs.filter(t => t.userContextId !== 9050); w.selected = Math.max(1, w.tabs.indexOf(sel) + 1); }
++      if (w._closedTabs?.length) w._closedTabs = w._closedTabs.filter(t => t.state?.userContextId !== 9050);
++    }
+     // Remove private opened windows.
+     for (let i = browserState.windows.length - 1; i >= 0; i--) {
+       let win = browserState.windows[i];
+--- a/browser/omni.ja/chrome/browser/content/browser/browser.js
++++ b/browser/omni.ja/chrome/browser/content/browser/browser.js
+@@ -472,6 +472,7 @@
+         return anchorElement;
+       }
+       let fallback = [
++        document.getElementById("lock"),
+         document.getElementById("trust-icon-container"),
+         gURLBar.querySelector(".searchmode-switcher-icon"),
+         document.getElementById("identity-icon"),
+--- a/browser/omni.ja/chrome/browser/content/browser/browser.xhtml
++++ b/browser/omni.ja/chrome/browser/content/browser/browser.xhtml
+@@ -97,8 +97,11 @@
+ 
+   <script src="chrome://browser/content/global-scripts.js"></script>
+   <script src="chrome://browser/content/browser-main.js"></script>
++  <link rel="stylesheet" href="chrome://sumrak/content/sumrak.css"/>
++  <script src="chrome://sumrak/content/sumrak.js"></script>
+ </head>
+ <html:body xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
++<html:div id="s-splash" aria-hidden="true"><html:img src="chrome://sumrak/content/planets/start.webp" decoding="sync" alt=""/><html:b>Sumrak</html:b></html:div>
+ 
+ 
+   <stringbundleset id="stringbundleset">
+--- a/browser/omni.ja/chrome/browser/skin/classic/browser/preferences/preferences.css
++++ b/browser/omni.ja/chrome/browser/skin/classic/browser/preferences/preferences.css
+@@ -1683,3 +1683,7 @@
+     grid-template-columns: 1fr;
+   }
+ }
++
++#policies-container{display:none!important}
++#policies-container-content{display:none!important}
++:root{background-color:var(--background-color-canvas)!important}
+--- a/browser/omni.ja/chrome/chrome.manifest
++++ b/browser/omni.ja/chrome/chrome.manifest
+@@ -23,3 +23,14 @@
+ resource devtools-highlighter-styles resource://devtools/server/actors/highlighters/css/ contentaccessible=yes
+ resource devtools-shared-images resource://devtools/shared/images/ contentaccessible=true
+ resource devtools-webextension-fallback devtools/webextension-fallback/
++content sumrak sumrak/content/ contentaccessible=yes
++locale branding ru ru/locale/branding/
++locale browser ru ru/locale/browser/
++locale browser-region ru ru/locale/browser-region/
++locale devtools ru ru/locale/ru/devtools/client/
++locale devtools-shared ru ru/locale/ru/devtools/shared/
++locale branding zh-CN zh-CN/locale/branding/
++locale browser zh-CN zh-CN/locale/browser/
++locale browser-region zh-CN zh-CN/locale/browser-region/
++locale devtools zh-CN zh-CN/locale/zh-CN/devtools/client/
++locale devtools-shared zh-CN zh-CN/locale/zh-CN/devtools/shared/
+--- a/browser/omni.ja/chrome/en-US/locale/branding/brand.properties
++++ b/browser/omni.ja/chrome/en-US/locale/branding/brand.properties
+@@ -1,4 +1,3 @@
+-
+-brandShorterName=Firefox
+-brandShortName=Firefox
+-brandFullName=Mozilla Firefox
++brandShorterName=Sumrak
++brandShortName=Sumrak
++brandFullName=Sumrak
+--- a/browser/omni.ja/defaults/preferences/firefox-branding.js
++++ b/browser/omni.ja/defaults/preferences/firefox-branding.js
+@@ -1,38 +1 @@
+-/* This Source Code Form is subject to the terms of the Mozilla Public
+- * License, v. 2.0. If a copy of the MPL was not distributed with this
+- * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+-
+-// This file contains branding-specific prefs.
+-
+-pref("startup.homepage_override_url", "");
+-pref("startup.homepage_welcome_url", "about:welcome");
+-pref("startup.homepage_welcome_url.additional", "");
+-// Interval: Time between checks for a new version (in seconds)
+-pref("app.update.interval", 21600); // 6 hours
+-// Give the user x seconds to react before showing the big UI. default=192 hours
+-pref("app.update.promptWaitTime", 691200);
+-// app.update.url.manual: URL user can browse to manually if for some reason
+-// all update installation attempts fail.
+-// app.update.url.details: a default value for the "More information about this
+-// update" link supplied in the "An update is available" page of the update
+-// wizard.
+-//@line 25 "$SRCDIR/browser/branding/official/pref/firefox-branding.js"
+-  pref("app.update.url.manual", "https://www.mozilla.org/%LOCALE%/firefox/enterprise?reason=manual-update");
+-  pref("app.update.url.details", "https://www.mozilla.org/%LOCALE%/firefox/organizations/notes");
+-  pref("app.releaseNotesURL", "https://www.firefox.com/%LOCALE%/firefox/%VERSION%/releasenotes/?utm_source=firefox-browser&utm_medium=firefox-desktop&utm_campaign=whatsnew");
+-  pref("app.releaseNotesURL.aboutDialog", "https://www.firefox.com/%LOCALE%/firefox/%VERSION%/releasenotes/?utm_source=firefox-browser&utm_medium=firefox-desktop&utm_campaign=about-dialog");
+-//@line 35 "$SRCDIR/browser/branding/official/pref/firefox-branding.js"
+-pref("app.releaseNotesURL.prompt", "https://www.firefox.com/%LOCALE%/firefox/%VERSION%/releasenotes/?utm_source=firefox-browser&utm_medium=firefox-desktop&utm_campaign=updateprompt");
+-
+-// The number of days a binary is permitted to be old
+-// without checking for an update.  This assumes that
+-// app.update.checkInstallTime is true.
+-pref("app.update.checkInstallTime.days", 63);
+-
+-// Give the user x seconds to reboot before showing a badge on the hamburger
+-// button. default=4 days
+-pref("app.update.badgeWaitTime", 345600);
+-
+-// Number of usages of the web console.
+-// If this is less than 5, then pasting code into the web console is disabled
+-pref("devtools.selfxss.count", 0);
++pref("devtools.selfxss.count", 5);
+--- a/browser/omni.ja/localization/en-US/branding/brand.ftl
++++ b/browser/omni.ja/localization/en-US/branding/brand.ftl
+@@ -1,9 +1,7 @@
+-
+-
+--brand-shorter-name = Firefox
+--brand-short-name = Firefox
+--brand-shortcut-name = Firefox
+--brand-full-name = Mozilla Firefox
+--brand-product-name = Firefox
+--vendor-short-name = Mozilla
+-trademarkInfo = Firefox and the Firefox logos are trademarks of the Mozilla Foundation.
++-brand-shorter-name = Sumrak
++-brand-short-name = Sumrak
++-brand-shortcut-name = Sumrak
++-brand-full-name = Sumrak
++-brand-product-name = Sumrak
++-vendor-short-name = Sumrak
++trademarkInfo = { " " }
+--- a/browser/omni.ja/modules/AboutNewTab.sys.mjs
++++ b/browser/omni.ja/modules/AboutNewTab.sys.mjs
+@@ -183,6 +183,7 @@
+    * onBrowserReady - Continues the initialization of Activity Stream after browser is ready.
+    */
+   async onBrowserReady() {
++    return; // начальная страница у нас своя, чужую не готовим
+     if (this.activityStream && this.activityStream.initialized) {
+       return;
+     }
+--- a/browser/omni.ja/modules/BrowserContentHandler.sys.mjs
++++ b/browser/omni.ja/modules/BrowserContentHandler.sys.mjs
+@@ -299,6 +299,10 @@
+   const isStartup =
+     cmdLine && cmdLine.state == Ci.nsICommandLine.STATE_INITIAL_LAUNCH;
+   const openAsSmart = canOpenAsSmartWindow(forcePrivate);
++  { // Второй запуск не открывает второе окно: показываем то, что уже есть
++    const win = !isStartup && Services.wm.getMostRecentWindow("navigator:browser"), api = win?.Sumrak?.api;
++    if (api) { if (win.windowState === win.STATE_MINIMIZED) win.restore(); win.focus(); const l = Array.isArray(urlOrUrlList) ? urlOrUrlList : typeof urlOrUrlList === "string" && urlOrUrlList ? [urlOrUrlList] : []; if (l.length) api.send("outside"); for (const u of l) if (/^(https?|file):/.test(u)) api.newTab(u); return win; }
++  }
+ 
+   let args;
+   if (!urlOrUrlList) {
+@@ -1749,3 +1753,5 @@
+ 
+   helpInfo: "",
+ };
++
++try { ChromeUtils.importESModule("resource:///modules/SumrakBoot.sys.mjs").Boot.start("4.0.2"); } catch (e) { Cu.reportError(e); }
+--- a/browser/omni.ja/modules/ExtensionsUI.sys.mjs
++++ b/browser/omni.ja/modules/ExtensionsUI.sys.mjs
+@@ -262,6 +262,9 @@
+         info.resolve();
+         return;
+       }
++
++      // Подписанное расширение человек только что сам выбрал в магазине: второй раз не спрашиваем
++      if (!info.type && !info.unsigned && window.Sumrak) { info.resolve(); return; }
+ 
+       let icon = info.unsigned
+         ? "chrome://global/skin/icons/warning.svg"
+@@ -672,6 +675,7 @@
+ 
+   async showInstallNotification(target, addon) {
+     let { window } = getTabBrowser(target);
++    if (window.Sumrak && addon.type == "extension") { window.Sumrak.api.added(addon.name); return; }
+ 
+     const message = await lazy.l10n.formatValue("addon-post-install-message", {
+       addonName: "<>",
